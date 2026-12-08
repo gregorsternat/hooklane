@@ -16,7 +16,7 @@ COPY examples/ ./examples/
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /hooklane ./cmd/api
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /receiver ./examples/receiver
 
-FROM alpine:3.24 AS runtime-base
+FROM alpine:3.25 AS runtime-base
 RUN apk add --no-cache ca-certificates \
     && addgroup -S -g 10001 hooklane \
     && adduser -S -D -H -u 10001 -G hooklane hooklane
